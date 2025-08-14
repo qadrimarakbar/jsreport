@@ -1,0 +1,41 @@
+const jsreport = require('jsreport-proxy')
+const chunkSize = 500;
+
+// async function beforeRender (req, res) {    
+//     console.log("=====>>>>>>beforeRender");
+//     console.log(JSON.stringify(req.data.data[0], null, 2));
+
+//     const tesTotalRender = 50; // SIMULASI TOTAL RENDER
+
+//     for (let i = 1; i < tesTotalRender; i++) {
+//         req.data.data.push(req.data.data[0])
+//     }    
+// }
+
+async function afterRender(req, res) {
+    res.content = await jsreport.pdfUtils.removePages(res.content, 1)
+
+    console.log('WRSPI505802=====>>>>afterRender')
+
+    const asyncResults = []
+    for (let i = 0; i < req.data.data.length; i += chunkSize) {
+        const chunk = req.data.data.slice(i, i + chunkSize);
+
+        console.log(JSON.stringify(chunk.length, null, 2));
+
+        asyncResults.push(jsreport.render({
+            template: { name: 'WRSPI505802-Main' },
+            data: {
+                ...req.data,
+                start: i + 2,
+                data: chunk
+            }
+        }))
+    }
+    const results = await Promise.all(asyncResults)
+    for (const r of results) {
+        console.log('===>>>>');
+        res.content = await jsreport.pdfUtils.append(res.content, r.content)
+    }
+
+}

@@ -1,0 +1,80 @@
+{ 
+    "barcode_base64": "data:image/png;base64,<base64_data>",
+    "data": [
+
+        {
+            "tanggal": "23 Mei 2025",
+            "nomor": "B/ 3541 / 052025",
+            "lampiran": "1 Berkas",
+            "nama_perusahaan": "CIPTA MEDIKA MANDIRI PT (RS GRAHA JUANDA)",
+            "alamat": "Jl Rajawali Sakti Perum Rajawali Sakti Blok A No 14\nKota Pekanbaru Riau, 28297",
+            "npp": "111",
+            "divisi": "000",
+            "kantor_cabang": "BEKASI KOTA",
+            "nama_kakacab": "RIZAL DARIAKUSUMAH",
+
+            "tagihan_bruto": "2,054,936.85",
+            "denda": "49,318.48",
+            "tagihan_iuran": "2,054,936.85",
+            "sisa_iuran_belum_rinci_ibr": "49,318.48",
+            "total_tagihan_iuran": "1,054,936.85",
+
+            "barcode_url": "",
+
+            "rincian_tagihan_periode": "06/2025",
+
+            "detil_pic": [
+                {
+                    "nama_pic": "Rika Yasufi Majrika",
+                    "no_hp": "081318012728",
+                    "email": "rika.yasufi@bpjsketenagakerjaan.go.id"
+                },
+                {
+                    "nama_pic": "I Nyoman Pranatha Sena",
+                    "no_hp": "081297821662",
+                    "email": "i.nyoman@bpjsketenagakerjaan.go.id"
+                }
+            ],
+
+            "iuran_denda": [
+                {
+                    "periode": "09-2024",
+                    "iuran_umur": "-",
+                    "iuran_tagihan": "76,176,489.15",
+                    "iuran_dibayar": "76,176,489",
+                    "iuran_piutang": "0.00",
+                    "denda_umur": "-",
+                    "denda_tagihan": "76,176,489.15",
+                    "denda_dibayar": "76,176,489",
+                    "denda_piutang": "0.00",
+                    "piutang_iuran_dan_denda": "1,523,529"
+                },
+                {
+                    "periode": "09-2024",
+                    "iuran_umur": "-",
+                    "iuran_tagihan": "76,176,489.15",
+                    "iuran_dibayar": "76,176,489",
+                    "iuran_piutang": "0.00",
+                    "denda_umur": "-",
+                    "denda_tagihan": "76,176,489.15",
+                    "denda_dibayar": "76,176,489",
+                    "denda_piutang": "0.00",
+                    "piutang_iuran_dan_denda": "1,523,529"
+                }
+            ],
+
+            "total_iuran_tagihan": "99,990,329.39",
+            "total_iuran_dibayar": "99,990,329.39",
+            "total_iuran_piutang": "99,990,329.39",
+
+            "total_denda_tagihan": "999,999,990,329.39",
+            "total_denda_dibayar": "999,999,990,329.39",
+            "total_denda_piutang": "999,999,990,329.39",
+
+            "total_piutang_iuran_dan_denda": "1,990,329.39",
+            "sisa_iuran_belum_rinci": "990,329.39",
+            "total_tagihan": "999,111,990,329.39"
+
+        }
+    ]
+}

@@ -1,0 +1,416 @@
+<style>
+    @page {
+        margin: 15mm 15mm;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+    }
+
+    .page-break {
+        page-break-after: always;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        page-break-inside: auto;
+        font-size: 14px;
+    }
+
+    .table-bordered th,
+    .table-bordered td {
+        border: 1px solid #797979;
+        padding: 4px;
+    }
+
+    .table-bordered thead {
+        background-color: #f2f2f2;
+    }
+
+    th,
+    td {
+        /* border: 1px solid gray; */
+        padding: 2px 2px;
+        vertical-align: top;
+    }
+
+    .text-12 {
+        font-size: 12px;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    .text-right {
+        text-align: right;
+    }
+
+    .text-justify {
+        text-align: justify;
+    }
+
+    .w-10 {
+        width: 10px;
+    }
+
+    .w-40 {
+        width: 40px;
+    }
+
+    .w-50 {
+        width: 50px;
+    }
+
+    .w-80 {
+        width: 80px;
+    }
+
+    .w-130 {
+        width: 130px;
+    }
+
+    .w-180 {
+        width: 180px;
+    }
+
+    .w-90p {
+        width: 90%;
+    }
+
+    .border {
+        border: 1px solid gray;
+    }
+
+    .border-b {
+        border-bottom: 1px solid #000;
+    }
+
+    .pt-5 {
+        padding-top: 5px;
+    }
+
+    .mt-5 {
+        margin-top: 5px;
+    }
+
+    .mt-30 {
+        margin-top: 30px;
+    }
+
+    .mt-50 {
+        margin-top: 50px;
+    }
+
+    .mb-5 {
+        margin-bottom: 5px;
+    }
+
+    .barcode {
+        height: 100px;
+    }
+</style>
+
+{{#each data}}
+
+<!-- Halaman 1 -->
+<img src="{#asset assets/logo-bpjamsostek-color.svg @encoding=dataURI}" width="200" />
+
+<table class="mt-5">
+    <tr>
+        <td class="w-80">Nomor</td>
+        <td>: {{nomor}}</td>
+        <td class="text-right">{{tanggal}}</td>
+    </tr>
+    <tr>
+        <td>Lampiran</td>
+        <td colspan="2">: {{lampiran}}</td>
+    </tr>
+</table>
+
+<br>
+
+<table>
+    <tr>
+        <td colspan="3">Yth.</td>
+    </tr>
+    <tr>
+        <td colspan="3">Pimpinan</td>
+    </tr>
+    <tr>
+        <td colspan="3">{{nama_perusahaan}}</td>
+    </tr>
+    <tr>
+        <td colspan="3">{{{newlineToBr alamat}}}</td>
+    </tr>
+    <tr>
+        <td class="w-40">NPP</td>
+        <td class="w-10 text-center">:</td>
+        <td>{{npp}}</td>
+    </tr>
+    <tr>
+        <td class="w-40">DIV</td>
+        <td class="w-10 text-center">:</td>
+        <td>{{divisi}}</td>
+    </tr>
+</table>
+
+<br>
+
+<table>
+    <tr>
+        <td>Perihal : Pemberitahuan Tagihan Iuran</td>
+    </tr>
+</table>
+
+<br>
+
+<table>
+    <tr>
+        <td colspan="2">Dengan hormat,</td>
+    </tr>
+    <tr class="text-justify">
+        <td colspan="2">Berdasarkan Peraturan Pemerintah (PP) Nomor 44 Tahun 2015, 45 Tahun 2015, 46 Tahun 2015 j.o PP
+            Nomor 60 Tahun 2015, dan Peraturan turunannya terkait dengan Penyelenggaraan Program Jaminan
+            Sosial Ketenagakerjaan, bersama ini kami sampaikan sebagai berikut :</td>
+    </tr>
+    <tr>
+        <td>1.</td>
+        <td class="text-justify">Perlindungan hak-hak jaminan sosial pekerja tetap harus menjadi perhatian kita bersama.
+            Salah satu
+            kepedulian kita adalah dengan membayar iuran Jaminan Sosial Ketenagakerjaan.</td>
+    </tr>
+    <tr>
+        <td>2.</td>
+        <td class="text-justify">Berdasarkan catatan kami sampai dengan tanggal surat ini, jumlah tagihan iuran yang
+            harus
+            dibayarkan adalah sebagai berikut:</td>
+    </tr>
+
+    <tr>
+        <td></td>
+        <td>
+            <table class="w-90p">
+                <tr>
+                    <td>- Tagihan Bruto</td>
+                    <td>: Rp.</td>
+                    <td class="text-right">{{tagihan_bruto}}</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="border-b">- Denda</td>
+                    <td class="border-b">: Rp.</td>
+                    <td class="border-b text-right">{{denda}}</td>
+                    <td>+</td>
+                </tr>
+                <tr>
+                    <td>- Tagihan Iuran</td>
+                    <td>: Rp.</td>
+                    <td class="text-right">{{tagihan_iuran}}</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="border-b">- Sisa Iuran Belum Rinci (IBR)</td>
+                    <td class="border-b">: Rp.</td>
+                    <td class="border-b text-right">{{sisa_iuran_belum_rinci_ibr}}</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td>- Total Tagihan Iuran</td>
+                    <td>: Rp.</td>
+                    <td class="text-right">{{total_tagihan_iuran}}</td>
+                    <td></td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <tr>
+        <td>3.</td>
+        <td class="text-justify">Mengingat kewajiban pembayaran iuran berkaitan dengan hak-hak pekerja, maka kami
+            berharap
+            tagihan iuran dapat dibayarkan secara tepat waktu dan sampai bulan berjalan.</td>
+    </tr>
+    <tr>
+        <td>4.</td>
+        <td class="text-justify">
+            Informasi lebih lanjut dapat menghubungi Sdr.
+            {{#each detil_pic}}
+            {{nama_pic}} (email: {{email}}/HP: {{no_hp}})
+            {{/each}}
+        </td>
+    </tr>
+    {{!-- <tr>
+        <td></td>
+        <td>
+            {{#each detil_pic}}
+            <table class="mb-5">
+                <tr>
+                    <td colspan="2">{{nama_pic}}</td>
+                </tr>
+                <tr>
+                    <td class="w-50">email</td>
+                    <td>: {{email}}</td>
+                </tr>
+                <tr>
+                    <td>No. HP</td>
+                    <td>: {{no_hp}}</td>
+                </tr>
+            </table>
+            {{/each}}
+        </td>
+    </tr> --}}
+    <tr>
+        <td>5.</td>
+        <td>Mohon abaikan pemberitahuan ini, apabila Bapak/Ibu telah membayar iuran.</td>
+    </tr>
+    <tr>
+        <td colspan="2" class="pt-5">Demikian kami sampaikan, atas perhatian dan kerjasama yang baik kami ucapkan terima
+            kasih.</td>
+    </tr>
+</table>
+
+<table class="mt-30 text-center w-180 text-12">
+    <tr>
+        <td>
+            {{#if ../barcode_base64}}
+            <img class="barcode" src="{{../barcode_base64}}" />
+            {{else}}
+            <div class="barcode"></div>
+            {{/if}}
+        </td>
+    </tr>
+    <tr>
+        <td>{{nama_kakacab}}</td>
+    </tr>
+    <tr>
+        <td>Kepala Kantor Cabang</td>
+    </tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- Halaman 2 -->
+<table class="mt-5">
+    <tr>
+        <td class="text-center"><b>RINCIAN TAGIHAN</b></td>
+    </tr>
+    <tr>
+        <td class="text-center"><b>Periode : {{rincian_tagihan_periode}}</b></td>
+    </tr>
+</table>
+
+<table class="mt-50">
+    <tr>
+        <td class="w-130">Kantor Cabang</td>
+        <td class="text-center">:</td>
+        <td>{{kantor_cabang}}</td>
+    </tr>
+    <tr>
+        <td>NPP/Divisi </td>
+        <td class="text-center">:</td>
+        <td>{{npp}} / {{divisi}}</td>
+    </tr>
+    <tr>
+        <td>Nama Perusahaan</td>
+        <td class="text-center">:</td>
+        <td>{{nama_perusahaan}}</td>
+    </tr>
+    <tr>
+        <td colspan="3" class="text-12 pt-5"><b>IURAN DAN DENDA YANG BELUM DIBAYARKAN</b></td>
+    </tr>
+</table>
+
+<table class="table-bordered mt-5 text-12">
+    <thead class="text-center">
+        <tr>
+            <td rowspan="2">No</td>
+            <td rowspan="2">Periode</td>
+            <td colspan="4">Iuran</td>
+            <td colspan="4">Denda</td>
+            <td rowspan="2">Piutang Iuran dan Denda</td>
+        </tr>
+        <tr>
+            <td>Umur</td>
+            <td>Tagihan</td>
+            <td>Dibayar</td>
+            <td>Piutang</td>
+            <td>Umur</td>
+            <td>Tagihan</td>
+            <td>Dibayar</td>
+            <td>Piutang</td>
+        </tr>
+        <tr>
+            <td>a</td>
+            <td>b</td>
+            <td>c</td>
+            <td>d</td>
+            <td>e</td>
+            <td>f=d-e</td>
+            <td>g</td>
+            <td>h=dxgx2%</td>
+            <td>i</td>
+            <td>j=h-i</td>
+            <td>k</td>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {{#each iuran_denda}}
+        <tr>
+            <td class="text-center">{{inc @index}}</td>
+            <td class="text-center">
+                <p class="w-50">{{periode}}</p>
+            </td>
+            <td class="text-center">{{iuran_umur}}</td>
+            <td class="text-right">{{iuran_tagihan}}</td>
+            <td class="text-right">{{iuran_dibayar}}</td>
+            <td class="text-right">{{iuran_piutang}}</td>
+            <td class="text-center">{{denda_umur}}</td>
+            <td class="text-right">{{denda_tagihan}}</td>
+            <td class="text-right">{{denda_dibayar}}</td>
+            <td class="text-right">{{denda_piutang}}</td>
+            <td class="text-right">{{piutang_iuran_dan_denda}}</td>
+        </tr>
+        {{/each}}
+
+        <tr>
+            <td colspan="3">Total Tagihan </td>
+            <td class="text-right">{{total_iuran_tagihan}}</td>
+            <td class="text-right">{{total_iuran_dibayar}}</td>
+            <td class="text-right">{{total_iuran_piutang}}</td>
+            <td></td>
+            <td class="text-right">{{total_denda_tagihan}}</td>
+            <td class="text-right">{{total_denda_dibayar}}</td>
+            <td class="text-right">{{total_denda_piutang}}</td>
+            <td class="text-right">{{total_piutang_iuran_dan_denda}}</td>
+        </tr>
+        <tr>
+            <td colspan="10" class="text-right">Sisa Iuran Belum Rinci (IBR)</td>
+            <td class="text-right">{{sisa_iuran_belum_rinci}}</td>
+        </tr>
+        <tr>
+            <td colspan="10" class="text-right">Total Tagihan</td>
+            <td class="text-right">{{total_tagihan}}</td>
+        </tr>
+    </tbody>
+</table>
+
+<table class="text-12">
+    <tr>
+        <td colspan="2">*) Denda keterlambatan pembayaran iuran >12 bulan tetap dikenakan maksimal sebesar 12 bulan</td>
+    </tr>
+    <tr class="pt-5">
+        <td class="w-80">Keterangan :</td>
+        <td class="text-justify">Perhitungan tersebut diatas dihitung berdasarkan pembayaran iuran bulan sebelumnya.
+            Apabila terdapat perubahan
+            iuran yang disebabkan karena perubahan upah atau mutasi TK akan dihitung kemudian</td>
+    </tr>
+</table>
+
+<div class="page-break"></div>
+
+{{/each}}
